@@ -8,6 +8,25 @@ The extension adds a **context menu for magnet links**.
 
 Just right-click a magnet link on any webpage and select **Add to qBittorrent** — the torrent will be sent directly to your qBittorrent server without opening the qBittorrent WebUI.
 
+The extension also registers itself as a **magnet link handler**, so clicking a `magnet:` link opens the "Add torrent" page with the link already filled in. The same page accepts `.torrent` URLs and drag-and-drop of a `.torrent` file.
+
+Chrome requires the handler URL to be absolute (`chrome-extension://<id>/add-torrent.html`), so the extension ID must be known ahead of time. Chrome derives the ID from the manifest `key`, which is pinned in `src/manifests/chrome/manifest.json`. To change it, run:
+
+```bash
+node scripts/chrome-extension-id.mjs --write              # generate a new key + id
+node scripts/chrome-extension-id.mjs --write --key "<key>" # pin the published key
+```
+
+When publishing to the Chrome Web Store, use the public key of the existing store item (Chrome Developer Dashboard → **Package** → **View public key**), otherwise the extension gets a new ID and the handler URL stops pointing at it.
+
+Firefox does not need a pinned key: its `uriTemplate` is relative to the extension itself (`/add-torrent.html?source=%s`), and `magnet` is one of the protocols Firefox allows.
+
+## Download completion notifications
+
+Enable **Settings → Notifications** to get a desktop notification whenever a torrent finishes. The extension keeps a snapshot of every server in `chrome.storage.local` (or `browser.storage.local`) and only notifies when a torrent transitions from "in progress" to "complete", so already completed torrents never spam you.
+
+The check runs in the background through browser alarms (every 1, 2, 5 or 10 minutes by default) and works even when the popup is closed. The `alarms` and `notifications` permissions are declared in the manifest, so they are granted when the extension is installed; Chrome still keeps a per-extension notification switch (`chrome://settings/content/notifications`) that can hide the alerts. A **Test notification** button in Settings verifies that the alert actually appears.
+
 ## Features
 
 * 📊 View torrent progress, download and upload speeds
@@ -15,6 +34,7 @@ Just right-click a magnet link on any webpage and select **Add to qBittorrent** 
 * 📁 Quickly select favorite download locations
 * 🖥️ Support for multiple qBittorrent servers
 * 🌙 Automatic dark mode
+* 🔔 Desktop notifications when a download finishes
 
 ## qBittorrent Configuration
 

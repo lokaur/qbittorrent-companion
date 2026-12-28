@@ -29,6 +29,36 @@ export const en: Record<string, string | string[]> = {
     language_es: 'Español',
     language_hi: 'Hindi',
 
+    notifications: 'Notifications',
+    notifications_subtitle: 'Get notified when a download finishes',
+    notifications_enabled: 'Notify when a download completes',
+    notifications_interval: 'Check every',
+    interval_minutes: [
+        '{count} minute',
+        '{count} minutes'
+    ],
+    notifications_test: 'Test notification',
+    notifications_permission_denied: 'Notifications are blocked for this extension. Allow them in your browser notification settings and try again',
+    notifications_hint: 'Servers are polled every {interval}. System notification settings may still hide these alerts.',
+    notifications_test_sent: 'Notification sent. If it did not appear, check the notification settings of your browser and operating system',
+    notifications_test_pending: 'The browser accepted the notification ({count} pending). If nothing appeared, check the notification settings of your browser and operating system',
+    notifications_test_failed: 'The test notification was not sent. Open the extension service worker console for the exact error',
+    notifications_test_error: 'The test notification was not sent: {error}',
+    notifications_diagnostics: 'Notifications API: {api}. Permission: {level}',
+    notifications_alarm: 'Background check alarm: {state}',
+    notifications_alarm_active: 'active, every {interval}',
+    notifications_alarm_inactive: 'not scheduled',
+    notifications_last_check: 'Last completion check: {time}',
+    notifications_check_summary: '{servers} server(s) checked, {completions} completion(s) found, {sent} notification(s) sent',
+    notifications_send_error: 'A completion notification failed: {error}',
+    notification_finished_title: 'Download finished',
+    notification_finished_multiple_title: [
+        '{count} download finished',
+        '{count} downloads finished'
+    ],
+    notification_test_title: 'qBittorrent Companion',
+    notification_test_message: 'Notifications work. You will be told when a torrent finishes.',
+
     name: 'Name',
     server_name_placeholder: 'Server name',
     url: 'URL',
@@ -49,7 +79,7 @@ export const en: Record<string, string | string[]> = {
     server: 'Server',
     magnet_link: 'Magnet link',
     torrent_file: 'Torrent file',
-    magnet_placeholder: 'Paste magnet link here...',
+    magnet_placeholder: 'Paste a magnet link or a .torrent URL here...',
     choose_torrent_file: 'Choose torrent file',
     download_location: 'Download location',
     default_location: 'Default qBittorrent location',
@@ -61,7 +91,8 @@ export const en: Record<string, string | string[]> = {
     adding_torrent: 'Adding torrent...',
 
     server_not_selected: 'Server not selected',
-    enter_magnet: 'Please enter a magnet link',
+    enter_torrent_link: 'Please enter a magnet link or a .torrent URL',
+    unsupported_torrent_drop: 'Drag a magnet link, a .torrent URL or a .torrent file',
     select_torrent_file: 'Please select a torrent file',
     enter_download_path: 'Enter download path',
     enter_location_name: 'Enter location name',
@@ -102,6 +133,7 @@ export const en: Record<string, string | string[]> = {
     toggle_speed: 'Toggle alternative speed mode',
 
     column_name: 'Name',
+    column_added: 'Added',
     column_size: 'Size',
     column_progress: 'Progress',
     column_download: 'Downloading',

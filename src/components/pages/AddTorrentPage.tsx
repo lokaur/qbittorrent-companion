@@ -10,18 +10,19 @@ import type { AddTorrentMode } from "../../models/AddTorrentMode";
 import { AddServerForm } from "../settings/AddServerForm";
 import { useLanguage } from "../../hooks/useLanguage"
 import { t } from "../../i18n/i18n"
+import { isTorrentLink } from "../../helpers/torrentLinkHelper"
 
 function getInitialSource(): TorrentSource | null {
     const params = new URLSearchParams(window.location.search)
-    const magnet = params.get('magnet')
+    const source = params.get('source') ?? params.get('magnet')
 
-    if (!magnet) {
+    if (!source || !isTorrentLink(source)) {
         return null
     }
 
     return {
         type: 'magnet',
-        value: magnet ?? ''
+        value: source
     }
 }
 

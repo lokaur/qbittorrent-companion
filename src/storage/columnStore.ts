@@ -6,6 +6,7 @@ const COLUMNS_KEY = 'columns'
 
 const DEFAULT_COLUMN_WIDTHS: ColumnWidths = {
     name: 260,
+    added: 92,
     size: 70,
     progress: 90,
     download: 78
@@ -25,6 +26,7 @@ export async function getColumnWidths(): Promise<ColumnWidths> {
 
     return {
         name: clamp(stored.name ?? DEFAULT_COLUMN_WIDTHS.name),
+        added: clamp(stored.added ?? DEFAULT_COLUMN_WIDTHS.added),
         size: clamp(stored.size ?? DEFAULT_COLUMN_WIDTHS.size),
         progress: clamp(stored.progress ?? DEFAULT_COLUMN_WIDTHS.progress),
         download: clamp(stored.download ?? DEFAULT_COLUMN_WIDTHS.download)
@@ -37,6 +39,7 @@ export async function saveColumnWidths(
     await browserApi.storage.local.set({
         [COLUMNS_KEY]: {
             name: clamp(widths.name),
+            added: clamp(widths.added),
             size: clamp(widths.size),
             progress: clamp(widths.progress),
             download: clamp(widths.download)

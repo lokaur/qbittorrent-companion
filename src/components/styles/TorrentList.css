@@ -39,7 +39,6 @@
     gap: 4px;
 
     min-width: 0;
-    overflow: hidden;
 
     border: none;
     background: transparent;
@@ -48,19 +47,6 @@
     color: inherit;
 
     cursor: pointer;
-}
-
-.torrent-header-sort span {
-    min-width: 0;
-
-    overflow: hidden;
-
-    white-space: nowrap;
-    text-overflow: ellipsis;
-}
-
-.torrent-header-sort svg {
-    flex-shrink: 0;
 }
 
 .torrent-header-sort:hover {
@@ -90,6 +76,11 @@
 
 .torrent-resizer:hover {
     background: var(--color-primary);
+}
+
+.torrent-resizer-left {
+    left: auto;
+    right: 100%;
 }
 
 .torrent-list {

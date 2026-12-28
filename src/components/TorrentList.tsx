@@ -34,7 +34,8 @@ const HEADER_COLUMNS: Array<{
     { column: 'size', labelKey: 'column_size', resizable: true },
     { column: 'progress', labelKey: 'column_progress', resizable: true },
     { column: 'download', labelKey: 'column_download', resizable: true },
-    { column: 'upload', labelKey: 'column_upload', resizable: false }
+    { column: 'upload', labelKey: 'column_upload', resizable: false },
+    { column: 'added', labelKey: 'column_added', resizable: true }
 ]
 
 function getSortValue(
@@ -48,6 +49,8 @@ function getSortValue(
             return torrent.size
         case 'progress':
             return torrent.progress
+        case 'added':
+            return torrent.added_on
         case 'download':
             return torrent.dlspeed
         default:
@@ -64,6 +67,7 @@ export function TorrentList({
 }: TorrentListProps) {
     const [widths, setWidths] = useState<ColumnWidths>({
         name: 260,
+        added: 92,
         size: 70,
         progress: 90,
         download: 78
@@ -120,7 +124,8 @@ export function TorrentList({
 
     function startResize(
         column: keyof ColumnWidths,
-        event: ReactPointerEvent<HTMLSpanElement>
+        event: ReactPointerEvent<HTMLSpanElement>,
+        invertDirection: boolean = false
     ) {
         event.preventDefault()
 
@@ -141,7 +146,7 @@ export function TorrentList({
                 MIN_COLUMN_WIDTH,
                 containerWidth
                     - HEADER_PADDING * 2
-                    - COLUMN_GAP * 4
+                    - COLUMN_GAP * (HEADER_COLUMNS.length - 1)
                     - UPLOAD_MIN_WIDTH
                     - otherColumns
             )
@@ -150,7 +155,11 @@ export function TorrentList({
                 available,
                 Math.max(
                     MIN_COLUMN_WIDTH,
-                    startWidth + moveEvent.clientX - startX
+                    startWidth + (
+                        invertDirection
+                            ? startX - moveEvent.clientX
+                            : moveEvent.clientX - startX
+                    )
                 )
             )
 
@@ -173,7 +182,7 @@ export function TorrentList({
 
     const gridStyle = {
         '--torrent-columns':
-            `${widths.name}px ${widths.size}px ${widths.progress}px ${widths.download}px minmax(60px, 1fr)`
+            `${widths.name}px ${widths.size}px ${widths.progress}px ${widths.download}px minmax(60px, 1fr) ${widths.added}px`
     } as CSSProperties
 
     if (error) {
@@ -203,37 +212,42 @@ export function TorrentList({
     return (
         <div className="torrent-table" style={gridStyle}>
             <div className="torrent-table-header">
-                {HEADER_COLUMNS.map(({ column, labelKey, resizable }) => (
-                    <div
-                        key={column}
-                        className={`torrent-header-cell ${sort.column === column ? 'torrent-header-cell-active' : ''}`}
-                    >
-                        <button
-                            type="button"
-                            className="torrent-header-sort"
-                            title={t('sort_by_column', { column: t(labelKey) })}
-                            onClick={() => handleSort(column)}
-                        >
-                            <span>{t(labelKey)}</span>
-                            {sort.column === column && (
-                                sort.direction === 'asc'
-                                    ? <FiArrowUp size={12} />
-                                    : <FiArrowDown size={12} />
-                            )}
-                        </button>
+                {HEADER_COLUMNS.map(({ column, labelKey, resizable }, index) => {
+                    const isLastColumn = index === HEADER_COLUMNS.length - 1
 
-                        {resizable && (
-                            <span
-                                className="torrent-resizer"
-                                title={t('resize_column')}
-                                onPointerDown={event => startResize(
-                                    column as keyof ColumnWidths,
-                                    event
+                    return (
+                        <div
+                            key={column}
+                            className={`torrent-header-cell ${sort.column === column ? 'torrent-header-cell-active' : ''}`}
+                        >
+                            <button
+                                type="button"
+                                className="torrent-header-sort"
+                                title={t('sort_by_column', { column: t(labelKey) })}
+                                onClick={() => handleSort(column)}
+                            >
+                                <span>{t(labelKey)}</span>
+                                {sort.column === column && (
+                                    sort.direction === 'asc'
+                                        ? <FiArrowUp size={12} />
+                                        : <FiArrowDown size={12} />
                                 )}
-                            />
-                        )}
-                    </div>
-                ))}
+                            </button>
+
+                            {resizable && (
+                                <span
+                                    className={`torrent-resizer ${isLastColumn ? 'torrent-resizer-left' : ''}`}
+                                    title={t('resize_column')}
+                                    onPointerDown={event => startResize(
+                                        column as keyof ColumnWidths,
+                                        event,
+                                        isLastColumn
+                                    )}
+                                />
+                            )}
+                        </div>
+                    )
+                })}
             </div>
 
             <div className="torrent-list">

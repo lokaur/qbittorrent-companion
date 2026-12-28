@@ -8,6 +8,7 @@ import './styles/AddTorrentForm.css'
 import { FiUpload } from "react-icons/fi"
 import type { QBittorrentServer } from "../models/QBittorrentServer"
 import { t } from "../i18n/i18n"
+import { isTorrentLink } from "../helpers/torrentLinkHelper"
 
 const CUSTOM_LOCATION = '__custom__'
 
@@ -48,6 +49,7 @@ export function AddTorrentForm({
 
     const [loading, setLoading] = useState(false)
     const [error, setError] = useState<string | null>(null)
+    const [dragOver, setDragOver] = useState(false)
 
     const favoriteLocations = locations.filter(location => location.serverId === serverId)
     const selectedLocation = favoriteLocations.find(
@@ -100,15 +102,15 @@ export function AddTorrentForm({
             let torrentSource: TorrentSource
 
             if (mode === 'magnet') {
-                const magnet = magnetLink.trim()
+                const link = magnetLink.trim()
 
-                if (!magnet) {
-                    throw new Error(t('enter_magnet'))
+                if (!isTorrentLink(link)) {
+                    throw new Error(t('enter_torrent_link'))
                 }
 
                 torrentSource = {
                     type: 'magnet',
-                    value: magnet
+                    value: link
                 }
             } else {
                 if (!torrentFile) {
@@ -158,9 +160,50 @@ export function AddTorrentForm({
         setError(null)
     }
 
+    function handleDragOver(event: React.DragEvent) {
+        event.preventDefault()
+        setDragOver(true)
+    }
+
+    function handleDragLeave() {
+        setDragOver(false)
+    }
+
+    function handleDrop(event: React.DragEvent) {
+        event.preventDefault()
+        setDragOver(false)
+        setError(null)
+
+        const file = event.dataTransfer.files?.[0]
+
+        if (file && file.name.toLowerCase().endsWith('.torrent')) {
+            setTorrentFile(file)
+            setMode('file')
+            return
+        }
+
+        const droppedText = (
+            event.dataTransfer.getData('text/plain') ||
+            event.dataTransfer.getData('text')
+        ).trim()
+
+        if (isTorrentLink(droppedText)) {
+            setMagnetLink(droppedText)
+            setMode('magnet')
+            return
+        }
+
+        setError(t('unsupported_torrent_drop'))
+    }
+
     return (
-        <form className="add-torrent-form"
-            onSubmit={handleSubmit}>
+        <form
+            className={`add-torrent-form ${dragOver ? 'add-torrent-form-drag-over' : ''}`}
+            onSubmit={handleSubmit}
+            onDragOver={handleDragOver}
+            onDragLeave={handleDragLeave}
+            onDrop={handleDrop}
+        >
             <div className="add-torrent-header">
                 <div>
                     <h2>{t('add_torrent')}</h2>
@@ -234,7 +277,7 @@ export function AddTorrentForm({
                             setMode('file')
                         }}
                     >
-                        Torrent file
+                        {t('torrent_file')}
                     </button>
                 </div>
 

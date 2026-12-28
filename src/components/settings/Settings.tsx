@@ -4,6 +4,7 @@ import { AddServerForm } from "./AddServerForm"
 import './styles/Settings.css'
 import type { FavoriteLocation } from "../../models/FavoriteLocation"
 import { AddFavoriteLocationForm } from "./AddFavoriteLocationForm"
+import { NotificationSettingsSection } from "./NotificationSettings"
 import { FcAddDatabase, FcAddRow, FcExpand, FcFullTrash, FcOpenedFolder } from "react-icons/fc"
 import { AiOutlineClose } from "react-icons/ai"
 import { getSystemLanguage, t } from "../../i18n/i18n"
@@ -285,6 +286,8 @@ export function Settings({
                         </div>
                     )}
                 </section>
+
+                <NotificationSettingsSection />
             </div>
         </div>
     )

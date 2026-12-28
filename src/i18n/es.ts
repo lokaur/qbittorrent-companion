@@ -29,6 +29,36 @@ export const es: Record<string, string | string[]> = {
     language_es: 'Español',
     language_hi: 'Hindi',
 
+    notifications: 'Notificaciones',
+    notifications_subtitle: 'Recibe un aviso cuando una descarga termine',
+    notifications_enabled: 'Avisar cuando termine una descarga',
+    notifications_interval: 'Comprobar cada',
+    interval_minutes: [
+        '{count} minuto',
+        '{count} minutos'
+    ],
+    notifications_test: 'Prueba de notificación',
+    notifications_permission_denied: 'Las notificaciones están bloqueadas para esta extensión. Permítelas en la configuración de notificaciones del navegador e inténtalo de nuevo',
+    notifications_hint: 'Los servidores se consultan cada {interval}. La configuración del sistema puede ocultar estas alertas.',
+    notifications_test_sent: 'Notificación enviada. Si no aparece, revisa la configuración de notificaciones del navegador y del sistema',
+    notifications_test_pending: 'El navegador aceptó la notificación ({count} pendientes). Si no aparece, revisa la configuración de notificaciones del navegador y del sistema',
+    notifications_test_failed: 'La notificación de prueba no se envió. Abre la consola del service worker de la extensión para ver el error',
+    notifications_test_error: 'La notificación de prueba no se envió: {error}',
+    notifications_diagnostics: 'API de notificaciones: {api}. Permiso: {level}',
+    notifications_alarm: 'Comprobación en segundo plano: {state}',
+    notifications_alarm_active: 'activa, cada {interval}',
+    notifications_alarm_inactive: 'no programada',
+    notifications_last_check: 'Última comprobación: {time}',
+    notifications_check_summary: '{servers} servidor(es) comprobados, {completions} terminadas, {sent} notificación(es) enviadas',
+    notifications_send_error: 'No se pudo enviar una notificación: {error}',
+    notification_finished_title: 'Descarga completada',
+    notification_finished_multiple_title: [
+        '{count} descarga completada',
+        '{count} descargas completadas'
+    ],
+    notification_test_title: 'qBittorrent Companion',
+    notification_test_message: 'Las notificaciones funcionan. Te avisaremos cuando un torrent termine.',
+
     name: 'Nombre',
     server_name_placeholder: 'Nombre del servidor',
     url: 'URL',
@@ -49,7 +79,7 @@ export const es: Record<string, string | string[]> = {
     server: 'Servidor',
     magnet_link: 'Enlace magnet',
     torrent_file: 'Archivo torrent',
-    magnet_placeholder: 'Pega aquí el enlace magnet...',
+    magnet_placeholder: 'Pega aquí el enlace magnet o la URL del archivo .torrent...',
     choose_torrent_file: 'Elegir archivo torrent',
     download_location: 'Ubicación de descarga',
     default_location: 'Ubicación predeterminada de qBittorrent',
@@ -61,7 +91,8 @@ export const es: Record<string, string | string[]> = {
     adding_torrent: 'Añadiendo torrent...',
 
     server_not_selected: 'No se ha seleccionado un servidor',
-    enter_magnet: 'Introduce un enlace magnet',
+    enter_torrent_link: 'Introduce un enlace magnet o una URL de archivo .torrent',
+    unsupported_torrent_drop: 'Arrastra un enlace magnet, una URL .torrent o un archivo .torrent',
     select_torrent_file: 'Selecciona un archivo torrent',
     enter_download_path: 'Introduce la ruta de descarga',
     enter_location_name: 'Introduce el nombre de la ubicación',
@@ -102,6 +133,7 @@ export const es: Record<string, string | string[]> = {
     toggle_speed: 'Cambiar el modo de velocidad alternativo',
 
     column_name: 'Nombre',
+    column_added: 'Añadido',
     column_size: 'Tamaño',
     column_progress: 'Progreso',
     column_download: 'Descargando',

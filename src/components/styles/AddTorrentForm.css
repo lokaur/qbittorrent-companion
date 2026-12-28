@@ -113,3 +113,10 @@
 
     background: var(--color-bg-hover);
 }
+
+.add-torrent-form-drag-over {
+    border: 2px dashed var(--color-primary);
+    border-radius: 8px;
+
+    background: var(--color-bg-hover);
+}

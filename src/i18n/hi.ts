@@ -29,6 +29,36 @@ export const hi: Record<string, string | string[]> = {
     language_es: 'Español',
     language_hi: 'हिन्दी',
 
+    notifications: 'सूचनाएँ',
+    notifications_subtitle: 'डाउनलोड पूरा होने पर सूचना पाएँ',
+    notifications_enabled: 'डाउनलोड पूरा होने पर सूचना दें',
+    notifications_interval: 'जाँच हर',
+    interval_minutes: [
+        '{count} मिनट',
+        '{count} मिनट'
+    ],
+    notifications_test: 'सूचना की जाँच करें',
+    notifications_permission_denied: 'इस एक्सटेंशन के लिए सूचनाएँ ब्लॉक हैं। ब्राउज़र की सूचना सेटिंग्स में उन्हें अनुमति दें और फिर कोशिश करें',
+    notifications_hint: 'सर्वरों की जाँच हर {interval} होती है। सिस्टम सेटिंग्स इन सूचनाओं को छिपा सकती हैं.',
+    notifications_test_sent: 'सूचना भेज दी गई है। अगर वह नहीं दिखी, तो अपने ब्राउज़र और सिस्टम की नोटिफिकेशन सेटिंग्स जाँचें',
+    notifications_test_pending: 'ब्राउज़र ने सूचना स्वीकार कर ली ({count} लंबित)। अगर वह नहीं दिखी, तो ब्राउज़र और सिस्टम की नोटिफिकेशन सेटिंग्स जाँचें',
+    notifications_test_failed: 'टेस्ट सूचना नहीं भेजी गई। सटीक त्रुटि एक्सटेंशन के सर्विस वर्कर कंसोल में दिखेगी',
+    notifications_test_error: 'टेस्ट सूचना नहीं भेजी गई: {error}',
+    notifications_diagnostics: 'सूचना API: {api}. अनुमति: {level}',
+    notifications_last_check: 'पिछली जाँच: {time}',
+    notifications_check_summary: '{servers} सर्वर जाँचे गए, {completions} पूर्ण हुए, {sent} सूचनाएँ भेजी गईं',
+    notifications_alarm: 'पृष्ठभूमि जाँच: {state}',
+    notifications_alarm_active: 'सक्रिय, हर {interval}',
+    notifications_alarm_inactive: 'निर्धारित नहीं',
+    notifications_send_error: 'पूरा होने की सूचना भेजी नहीं जा सकी: {error}',
+    notification_finished_title: 'डाउनलोड पूरा हुआ',
+    notification_finished_multiple_title: [
+        '{count} डाउनलोड पूरा हुआ',
+        '{count} डाउनलोड पूरे हुए'
+    ],
+    notification_test_title: 'qBittorrent Companion',
+    notification_test_message: 'सूचनाएँ काम करती हैं। टॉरेंट पूरा होने पर बताएँगे।',
+
     name: 'नाम',
     server_name_placeholder: 'सर्वर का नाम',
     url: 'URL',
@@ -49,7 +79,7 @@ export const hi: Record<string, string | string[]> = {
     server: 'सर्वर',
     magnet_link: 'मैग्नेट लिंक',
     torrent_file: 'टॉरेंट फ़ाइल',
-    magnet_placeholder: 'यहाँ मैग्नेट लिंक पेस्ट करें...',
+    magnet_placeholder: 'यहाँ मैग्नेट लिंक या .टॉरेंट URL पेस्ट करें...',
     choose_torrent_file: 'टॉरेंट फ़ाइल चुनें',
     download_location: 'डाउनलोड स्थान',
     default_location: 'qBittorrent का तय स्थान',
@@ -61,7 +91,8 @@ export const hi: Record<string, string | string[]> = {
     adding_torrent: 'टॉरेंट जोड़ा जा रहा है...',
 
     server_not_selected: 'सर्वर चुना नहीं गया',
-    enter_magnet: 'कृपया मैग्नेट लिंक दर्ज करें',
+    enter_torrent_link: 'कृपया मैग्नेट लिंक या .टॉरेंट URL दर्ज करें',
+    unsupported_torrent_drop: 'मैग्नेट लिंक, .टॉरेंट URL या .टॉरेंट फ़ाइल ड्रॉप करें',
     select_torrent_file: 'कृपया टॉरेंट फ़ाइल चुनें',
     enter_download_path: 'डाउनलोड पथ दर्ज करें',
     enter_location_name: 'स्थान का नाम दर्ज करें',
@@ -102,6 +133,7 @@ export const hi: Record<string, string | string[]> = {
     toggle_speed: 'वैकल्पिक गति मोड बदलें',
 
     column_name: 'नाम',
+    column_added: 'जोड़ा गया',
     column_size: 'आकार',
     column_progress: 'प्रगति',
     column_download: 'डाउनलोड',

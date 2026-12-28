@@ -2,7 +2,7 @@
     "manifest_version": 3,
     "name": "qBittorrent Companion",
     "description": "A lightweight browser companion for managing your qBittorrent servers, torrents and downloads.",
-    "version": "1.3.0",
+    "version": "1.4.0",
     "icons": {
         "16": "icon16.png",
         "32": "icon32.png",
@@ -11,7 +11,22 @@
     },
     "permissions": [
         "storage",
-        "contextMenus"
+        "contextMenus",
+        "alarms",
+        "notifications"
+    ],
+    "protocol_handlers": [
+        {
+            "protocol": "magnet",
+            "name": "qBittorrent Companion",
+            "uriTemplate": "chrome-extension://ochdlppiafjapboncamdcphafimpjjap/add-torrent.html?source=%s"
+        }
+    ],
+    "web_accessible_resources": [
+        {
+            "resources": ["add-torrent.html", "icon128.png", "icon48.png"],
+            "matches": ["<all_urls>"]
+        }
     ],
     "optional_host_permissions": [
         "http://*/*",
@@ -24,5 +39,6 @@
     "background": {
         "service_worker": "background.js",
         "type": "module"
-    }
+    },
+    "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtZSgG2wM6OxKriVo12MqwpiX7olqh8zCE/B7xYKRV+2jGANhoS+5ZVZIs7mCmbBjoeAGIpq+Q3f/0oIU11Me89+dAhgfSJxwpCoFDA5xYRLALS3vTvXqo2iq3mnehDKheKKuPVC1HEyzys1SrjymcHhcjNIsNOsx5qvG7gMTda0+stIm0LcpO5aw4gxMOuCyxqTKWFvwKhqTFYvO8IPd7DkUwKhxN0B+olCS0RRJXfJj0ZQ57c9CKYGGYnmq28ToLm42XkSzHzk61g0MkjEufMl6l3VcvLwYSo6694pMDOmXuZgeKAZnSchC6rFbvSrpGLAF+HVA1NdagMm2lLkiWQIDAQAB"
 }

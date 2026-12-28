@@ -1,4 +1,10 @@
-export type SortColumn = 'name' | 'size' | 'progress' | 'download' | 'upload'
+export type SortColumn =
+    | 'name'
+    | 'size'
+    | 'progress'
+    | 'download'
+    | 'upload'
+    | 'added'
 
 export interface SortConfig {
     column: SortColumn

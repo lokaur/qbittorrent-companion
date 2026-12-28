@@ -1,6 +1,7 @@
 import { FcDownload, FcUpload } from "react-icons/fc"
 import type { TorrentInfo } from "../api/types"
 import { formatBytes, formatSpeed } from "../helpers/speedHelper"
+import { formatAddedDate, formatAddedDateFull } from "../helpers/dateHelper"
 import './styles/TorrentRow.css'
 
 interface TorrentRowProps {
@@ -56,6 +57,13 @@ export function TorrentRow({
 
             <div className="torrent-speed">
                 <FcUpload size={12} /> {formatSpeed(torrent.upspeed)}
+            </div>
+
+            <div
+                className="torrent-date"
+                title={formatAddedDateFull(torrent.added_on)}
+            >
+                {formatAddedDate(torrent.added_on) || '—'}
             </div>
         </div>
     )

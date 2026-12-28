@@ -6,6 +6,7 @@ export class QBittorrentClient {
     private readonly baseUrl: string
     private readonly server: QBittorrentServer
     private authenticated = false
+    private requestSignal?: AbortSignal
 
     constructor(
         server: QBittorrentServer
@@ -30,7 +31,8 @@ export class QBittorrentClient {
                     'Content-Type': 'application/x-www-form-urlencoded'
                 },
                 body: body.toString(),
-                credentials: 'include'
+                credentials: 'include',
+                signal: this.requestSignal
             }
         )
 
@@ -43,8 +45,14 @@ export class QBittorrentClient {
         this.authenticated = true
     }
 
-    async getTorrents(): Promise<TorrentInfo[]> {
-        const response = await this.authenticatedRequest('/torrents/info')
+    async getTorrents(signal?: AbortSignal): Promise<TorrentInfo[]> {
+        const response = await this.authenticatedRequest(
+            '/torrents/info',
+            'GET',
+            undefined,
+            signal
+        )
+
         return response.json()
     }
 
@@ -187,8 +195,11 @@ export class QBittorrentClient {
     async authenticatedRequest(
         requestPath: string,
         method: string = 'GET',
-        body?: BodyInit | null
+        body?: BodyInit | null,
+        signal?: AbortSignal
     ): Promise<Response> {
+        this.requestSignal = signal
+
         if (!this.authenticated) {
             await this.login()
         }
@@ -198,7 +209,8 @@ export class QBittorrentClient {
             {
                 method,
                 credentials: 'include',
-                body
+                body,
+                signal
             }
         )
 

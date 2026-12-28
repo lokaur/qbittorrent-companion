@@ -1,5 +1,5 @@
 import { browserApi } from "../api/browserApi"
-import type { SortConfig } from "../models/SortConfig"
+import type { SortColumn, SortConfig } from "../models/SortConfig"
 
 const SORT_KEY = 'torrentSort'
 
@@ -8,11 +8,24 @@ const DEFAULT_SORT: SortConfig = {
     direction: 'asc'
 }
 
+const VALID_COLUMNS: SortColumn[] = [
+    'name',
+    'size',
+    'progress',
+    'download',
+    'upload',
+    'added'
+]
+
 export async function getSort(): Promise<SortConfig> {
     const result = await browserApi.storage.local.get(SORT_KEY)
     const stored = result[SORT_KEY] as SortConfig | undefined
 
-    if (!stored || !stored.column || !stored.direction) {
+    if (
+        !stored ||
+        !VALID_COLUMNS.includes(stored.column) ||
+        (stored.direction !== 'asc' && stored.direction !== 'desc')
+    ) {
         return DEFAULT_SORT
     }
 

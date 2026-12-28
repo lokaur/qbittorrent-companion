@@ -9,6 +9,8 @@ export interface TorrentInfo {
     eta: number
     numSeeds: number
     numLeechs: number
+    added_on: number
+    completion_on: number
 }
 
 export interface ServerStatus {

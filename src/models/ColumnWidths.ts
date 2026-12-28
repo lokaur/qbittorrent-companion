@@ -1,5 +1,6 @@
 export interface ColumnWidths {
     name: number
+    added: number
     size: number
     progress: number
     download: number
