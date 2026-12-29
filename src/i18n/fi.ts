@@ -1,0 +1,175 @@
+export const fi: Record<string, string | string[]> = {
+    loading: 'Ladataan...',
+    close: 'Sulje',
+    cancel: 'Peruuta',
+
+    settings: 'Asetukset',
+    settings_subtitle: 'Hallitse palvelimia, latauspaikkoja ja kieltä',
+
+    servers: 'Palvelimet',
+    servers_subtitle: 'Hallitse palvelimiasi',
+    add_server: 'Lisää palvelin',
+    add_server_subtitle: 'Lisää qBittorrent-palvelin',
+    active: 'Aktiivinen',
+    delete_server: 'Poista palvelin',
+    no_servers: 'Palvelimia ei ole lisätty',
+
+    favorite_locations: 'Suosikkipaikat',
+    favorite_locations_subtitle: 'Valitse nopeasti latauspaikka',
+    add_location: 'Lisää paikka',
+    add_location_subtitle: 'Lisää suosikkilatauspaikka',
+    no_locations: 'Suosikkipaikkoja ei ole vielä',
+    delete_location: 'Poista paikka',
+
+    language: 'Kieli',
+    language_subtitle: 'Valitse laajennuksen käyttöliittymän kieli',
+    language_system: 'Järjestelmän oletus',
+    language_en: 'English',
+    language_ru: 'Русский',
+    language_es: 'Español',
+    language_hi: 'हिन्दी',
+    language_ro: 'Română',
+    language_fi: 'Suomi',
+    language_pt: 'Português',
+    language_de: 'Deutsch',
+
+    notifications: 'Ilmoitukset',
+    notifications_subtitle: 'Saat ilmoituksen, kun lataus on valmis',
+    notifications_bell_on: 'Ilmoitukset ovat päällä',
+    notifications_bell_off: 'Ilmoitukset ovat pois päältä',
+    notifications_enabled: 'Ilmoita, kun lataus on valmis',
+    notifications_interval: 'Tarkistusväli',
+    interval_minutes: [
+        '{count} minuutti',
+        '{count} minuuttia'
+    ],
+    notifications_test: 'Testi-ilmoitus',
+    notifications_permission_denied: 'Tämän laajennuksen ilmoitukset on estetty. Salli ne selaimesi ilmoitusasetuksissa ja yritä uudelleen',
+    notifications_hint: 'Palvelimia tarkistetaan {interval} välein. Järjestelmän ilmoitusasetukset voivat silti piilottaa nämä ilmoitukset.',
+    notifications_test_sent: 'Ilmoitus lähetetty. Jos sitä ei näkynyt, tarkista selaimesi ja käyttöjärjestelmän ilmoitusasetukset',
+    notifications_test_pending: 'Selain hyväksyi ilmoituksen ({count} odottaa). Jos sitä ei näkynyt, tarkista selaimesi ja käyttöjärjestelmän ilmoitusasetukset',
+    notifications_test_failed: 'Testi-ilmoitusta ei lähetetty. Avaa laajennuksen service worker -konsoli nähdäksesi tarkan virheen',
+    notifications_test_error: 'Testi-ilmoitusta ei lähetetty: {error}',
+    notifications_diagnostics: 'Ilmoitus-API: {api}. Lupa: {level}',
+    notifications_alarm: 'Taustatarkistus: {state}',
+    notifications_alarm_active: 'aktiivinen, {interval} välein',
+    notifications_alarm_inactive: 'ei ajastettu',
+    notifications_last_check: 'Viimeisin valmistuneiden tarkistus: {time}',
+    notifications_check_summary: '{servers} palvelin(ta) tarkistettu, {completions} valmistunut(ta) löydetty, {sent} ilmoitus(ta) lähetetty',
+    notifications_send_error: 'Valmistumisilmoituksen lähetys epäonnistui: {error}',
+    notification_finished_title: 'Lataus valmis',
+    notification_finished_multiple_title: [
+        '{count} lataus valmis',
+        '{count} latausta valmis'
+    ],
+    notification_test_title: 'qBittorrent Companion',
+    notification_test_message: 'Ilmoitukset toimivat. Saat ilmoituksen, kun torrent on valmis.',
+
+    name: 'Nimi',
+    server_name_placeholder: 'Palvelimen nimi',
+    url: 'URL',
+    username: 'Käyttäjätunnus',
+    password: 'Salasana',
+    show_password: 'Näytä salasana',
+    connecting: 'Yhdistetään...',
+    access_denied: 'Pääsy palvelimeen {url} evätty',
+    failed_to_connect: 'Yhteyden muodostaminen epäonnistui',
+
+    path: 'Polku',
+    location_name_placeholder: 'Elokuvat',
+    location_path_placeholder: '/Public/Elokuvat',
+    adding: 'Lisätään...',
+
+    add_torrent: 'Lisää torrent',
+    add_torrent_subtitle: 'Lisää torrent-tiedosto tai magnet-linkki',
+    server: 'Palvelin',
+    magnet_link: 'Magnet-linkki',
+    torrent_file: 'Torrent-tiedosto',
+    magnet_placeholder: 'Liitä tähän magnet-linkki tai .torrent-osoite...',
+    choose_torrent_file: 'Valitse torrent-tiedosto',
+    download_location: 'Latauspaikka',
+    default_location: 'qBittorrentin oletuspaikka',
+    custom_path: 'Mukautettu polku...',
+    custom_path_label: 'Mukautettu polku',
+    custom_path_placeholder: '/Public/Lataukset',
+    save_as_favorite: 'Tallenna suosikkilatauspaikaksi',
+    location_name: 'Paikan nimi',
+    adding_torrent: 'Lisätään torrentia...',
+
+    server_not_selected: 'Palvelinta ei ole valittu',
+    enter_torrent_link: 'Anna magnet-linkki tai .torrent-osoite',
+    unsupported_torrent_drop: 'Vedä magnet-linkki, .torrent-osoite tai .torrent-tiedosto',
+    select_torrent_file: 'Valitse torrent-tiedosto',
+    enter_download_path: 'Anna latauspolku',
+    enter_location_name: 'Anna paikan nimi',
+    failed_to_add_torrent: 'Torrentin lisääminen epäonnistui',
+
+    error_with_message: 'Virhe: {message}',
+    no_torrents: 'Torrenteja ei löytynyt',
+    search_placeholder: 'Hae torrenteja...',
+    clear_input: 'Tyhjennä kenttä',
+
+    delete: 'Poista',
+    deleting: 'Poistetaan...',
+    delete_torrents_title: [
+        'Poista torrent?',
+        'Poista {count} torrentia?'
+    ],
+    delete_torrents_description: [
+        'Valittu torrent poistetaan qBittorrentista',
+        'Valitut torrentit poistetaan qBittorrentista'
+    ],
+    delete_files: 'Poista torrent-tiedostot ja data',
+    failed_to_delete: 'Torrentin poistaminen epäonnistui',
+
+    filter_all: 'Kaikki',
+    filter_downloading: 'Lataavat',
+    filter_seeding: 'Jaavat',
+    filter_stopped: 'Pysäytetyt',
+    filter_active: 'Aktiiviset',
+    filter_checking: 'Tarkistettavat',
+    filter_errored: 'Virheelliset',
+
+    selected_count: [
+        '{count} valittu',
+        '{count} valittu'
+    ],
+    clear_selected: 'Poista valinnat',
+
+    toggle_speed: 'Vaihda vaihtoehtoinen nopeustila',
+
+    column_name: 'Nimi',
+    column_added: 'Lisätty',
+    column_size: 'Koko',
+    column_progress: 'Edistyminen',
+    column_download: 'Lataus',
+    column_upload: 'Jaaminen',
+    resize_column: 'Vedä muuttaaksesi sarakkeen kokoa',
+    sort_by_column: 'Lajittele {column} mukaan',
+
+    status_upload_speed: 'Lähetysnopeus',
+    status_download_speed: 'Latausnopeus',
+    status_connection_connected: 'Yhdistetty',
+    status_connection_firewalled: 'Palomuuri estää yhteyden',
+    status_connection_disconnected: 'Ei yhteyttä',
+    free_space: 'Vapaana: {size}',
+    status_free_space_unknown: 'Vapaana: tuntematon',
+    status_free_space_hint: 'Vapaana oletuslatauspolulla',
+
+    start: 'Käynnistä',
+    stop: 'Pysäytä',
+
+    theme_label: 'Teema: {theme}',
+    theme_system: 'Järjestelmä',
+    theme_light: 'Vaalea',
+    theme_dark: 'Tumma',
+
+    csrf_warning: 'Poista CSRF-suojaus qBittorrentin WebUI:ssa:',
+    csrf_warning_path: 'Asetukset → Web UI → Suojaus',
+    csrf_warning_option: 'Poista «Enable Cross-Site Request Forgery (CSRF)»',
+
+    add_to_qbittorrent: 'Lisää qBittorrentiin',
+
+    no_server_selected: 'Palvelinta ei valittu',
+    no_active_server: 'Aktiivista palvelinta ei ole valittu'
+}

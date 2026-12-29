@@ -1,0 +1,8 @@
+{
+    "appName": {
+        "message": "qBittorrent Companion"
+    },
+    "appDesc": {
+        "message": "Управляйте qBittorrent из браузера: добавляйте magnet-ссылки, сортируйте торренты, получайте уведомления о завершении загрузок."
+    }
+}

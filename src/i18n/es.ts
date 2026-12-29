@@ -27,10 +27,16 @@ export const es: Record<string, string | string[]> = {
     language_en: 'English',
     language_ru: 'Русский',
     language_es: 'Español',
-    language_hi: 'Hindi',
+    language_hi: 'हिन्दी',
+    language_ro: 'Română',
+    language_fi: 'Suomi',
+    language_pt: 'Português',
+    language_de: 'Deutsch',
 
     notifications: 'Notificaciones',
     notifications_subtitle: 'Recibe un aviso cuando una descarga termine',
+    notifications_bell_on: 'Notificaciones activadas',
+    notifications_bell_off: 'Notificaciones desactivadas',
     notifications_enabled: 'Avisar cuando termine una descarga',
     notifications_interval: 'Comprobar cada',
     interval_minutes: [

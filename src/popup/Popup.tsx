@@ -11,6 +11,8 @@ import { getPendingServer, clearPendingServer } from "../storage/serverStore"
 import type { TorrentSource } from "../models/TorrentSource"
 import { AddTorrentForm } from "../components/AddTorrentForm"
 import { Settings, type SettingsMode } from "../components/settings/Settings"
+import { NotificationSettingsView, NotificationBellIcon } from "../components/settings/NotificationSettings"
+import { useNotificationSettings } from "../hooks/useNotificationSettings"
 import { useFavoriteLocations } from "../hooks/useFavoriteLocations"
 import { isExtension } from "../helpers/extensionHelper"
 import { FiExternalLink, FiMoon, FiPlayCircle, FiPlusCircle, FiSettings, FiStar, FiStopCircle, FiSun, FiTrash2 } from "react-icons/fi"
@@ -73,7 +75,10 @@ function Popup() {
         changeLanguage
     } = useLanguage()
 
+    const notifications = useNotificationSettings()
+
     const [showSettings, setShowSettings] = useState<SettingsMode | null>(null)
+    const [showNotifications, setShowNotifications] = useState(false)
     const [addTorrent, setAddTorrent] = useState<AddTorrentMode | null>(null)
     const [selectedTorrentHashes, setSelectedTorrentHashes] = useState<Set<string>>(new Set())
     const [showDeleteDialog, setShowDeleteDialog] = useState(false)
@@ -118,6 +123,17 @@ function Popup() {
 
     if (serversLoading) {
         return <div>{t('loading')}</div>
+    }
+
+    if (showNotifications) {
+        return (
+            <div className={`app scrollable theme-${resolvedTheme}`}>
+                <NotificationSettingsView
+                    notifications={notifications}
+                    onClose={() => setShowNotifications(false)}
+                />
+            </div>
+        )
     }
 
     if (showSettings) {
@@ -370,6 +386,22 @@ function Popup() {
                         >
                             {getThemeIcon()}
                         </button>
+
+                        {isExtension && (
+                            <button
+                                className="icon-button notification-bell"
+                                title={
+                                    notifications.settings.enabled
+                                        ? t('notifications_bell_on')
+                                        : t('notifications_bell_off')
+                                }
+                                onClick={() => setShowNotifications(true)}
+                            >
+                                <NotificationBellIcon
+                                    enabled={notifications.settings.enabled}
+                                />
+                            </button>
+                        )}
 
                         <button
                             className="icon-button"

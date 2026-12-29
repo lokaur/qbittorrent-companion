@@ -4,9 +4,17 @@ export type Language =
     | 'ru'
     | 'es'
     | 'hi'
+    | 'ro'
+    | 'fi'
+    | 'pt'
+    | 'de'
 
 export type ResolvedLanguage =
     | 'en'
     | 'ru'
     | 'es'
     | 'hi'
+    | 'ro'
+    | 'fi'
+    | 'pt'
+    | 'de'

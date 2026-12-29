@@ -4,6 +4,10 @@ import { en } from './en'
 import { ru } from './ru'
 import { es } from './es'
 import { hi } from './hi'
+import { ro } from './ro'
+import { fi } from './fi'
+import { pt } from './pt'
+import { de } from './de'
 
 type Message = string | string[]
 
@@ -11,25 +15,44 @@ const dictionaries: Record<ResolvedLanguage, Record<string, Message>> = {
     en,
     ru,
     es,
-    hi
+    hi,
+    ro,
+    fi,
+    pt,
+    de
+}
+
+/**
+ * Guards against a stored language that is no longer supported (an old
+ * build could keep "uk" or "be" in storage), which would otherwise make
+ * every lookup throw.
+ */
+function isSupported(language: unknown): language is ResolvedLanguage {
+    return typeof language === 'string'
+        && Object.prototype.hasOwnProperty.call(dictionaries, language)
 }
 
 function matchLanguage(code: string): ResolvedLanguage | null {
     const normalized = code.toLowerCase().split('-')[0]
 
-    if (normalized === 'ru') {
-        return 'ru'
+    switch (normalized) {
+        case 'ru':
+            return 'ru'
+        case 'es':
+            return 'es'
+        case 'hi':
+            return 'hi'
+        case 'ro':
+            return 'ro'
+        case 'fi':
+            return 'fi'
+        case 'pt':
+            return 'pt'
+        case 'de':
+            return 'de'
+        default:
+            return null
     }
-
-    if (normalized === 'es') {
-        return 'es'
-    }
-
-    if (normalized === 'hi') {
-        return 'hi'
-    }
-
-    return null
 }
 
 function detectSystemLanguageSync(): ResolvedLanguage {
@@ -89,7 +112,11 @@ export function resolveLanguage(
     language: Language,
     systemLanguage: ResolvedLanguage
 ): ResolvedLanguage {
-    return language === 'system' ? systemLanguage : language
+    if (language === 'system') {
+        return systemLanguage
+    }
+
+    return isSupported(language) ? language : systemLanguage
 }
 
 function pluralIndex(language: ResolvedLanguage, count: number): number {
@@ -130,7 +157,8 @@ export function translate(
     key: string,
     vars?: Record<string, string | number>
 ): string {
-    const message = dictionaries[language][key] ?? dictionaries.en[key]
+    const dictionary = isSupported(language) ? dictionaries[language] : dictionaries.en
+    const message = dictionary[key] ?? dictionaries.en[key]
 
     if (message == null) {
         return key

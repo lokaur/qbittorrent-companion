@@ -28,9 +28,15 @@ export const ru: Record<string, string | string[]> = {
     language_ru: 'Русский',
     language_es: 'Español',
     language_hi: 'Хинди',
+    language_ro: 'Română',
+    language_fi: 'Suomi',
+    language_pt: 'Português',
+    language_de: 'Deutsch',
 
     notifications: 'Уведомления',
     notifications_subtitle: 'Сообщать о завершении загрузки',
+    notifications_bell_on: 'Уведомления включены',
+    notifications_bell_off: 'Уведомления выключены',
     notifications_enabled: 'Уведомлять о завершении загрузки',
     notifications_interval: 'Проверять каждые',
     interval_minutes: [

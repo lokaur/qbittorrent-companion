@@ -1,0 +1,8 @@
+{
+    "appName": {
+        "message": "qBittorrent Companion"
+    },
+    "appDesc": {
+        "message": "Gestionează serverele qBittorrent din browser: adaugă linkuri magnet, sortează torrentele și primești notificări la finalizare."
+    }
+}

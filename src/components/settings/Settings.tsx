@@ -4,7 +4,6 @@ import { AddServerForm } from "./AddServerForm"
 import './styles/Settings.css'
 import type { FavoriteLocation } from "../../models/FavoriteLocation"
 import { AddFavoriteLocationForm } from "./AddFavoriteLocationForm"
-import { NotificationSettingsSection } from "./NotificationSettings"
 import { FcAddDatabase, FcAddRow, FcExpand, FcFullTrash, FcOpenedFolder } from "react-icons/fc"
 import { AiOutlineClose } from "react-icons/ai"
 import { getSystemLanguage, t } from "../../i18n/i18n"
@@ -152,6 +151,18 @@ export function Settings({
                                 <option value="hi">
                                     {t('language_hi')}
                                 </option>
+                                <option value="ro">
+                                    {t('language_ro')}
+                                </option>
+                                <option value="fi">
+                                    {t('language_fi')}
+                                </option>
+                                <option value="pt">
+                                    {t('language_pt')}
+                                </option>
+                                <option value="de">
+                                    {t('language_de')}
+                                </option>
                             </select>
 
                             <span className="select-arrow">
@@ -286,8 +297,6 @@ export function Settings({
                         </div>
                     )}
                 </section>
-
-                <NotificationSettingsSection />
             </div>
         </div>
     )

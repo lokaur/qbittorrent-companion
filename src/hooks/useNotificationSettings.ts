@@ -10,7 +10,18 @@ import type { NotificationSettings } from '../models/NotificationSettings'
 import type { NotificationHealth } from '../storage/notificationStore'
 import { t } from '../i18n/i18n'
 
-export function useNotificationSettings() {
+export type NotificationSettingsController = {
+    settings: NotificationSettings
+    error: string | null
+    status: string | null
+    health: NotificationHealth | null
+    enable: (intervalMinutes: number) => Promise<void>
+    disable: () => Promise<void>
+    changeInterval: (intervalMinutes: number) => Promise<void>
+    test: () => Promise<boolean>
+}
+
+export function useNotificationSettings(): NotificationSettingsController {
     const [settings, setSettings] = useState<NotificationSettings>({
         enabled: false,
         intervalMinutes: 5

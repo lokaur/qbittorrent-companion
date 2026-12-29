@@ -1,0 +1,8 @@
+{
+    "appName": {
+        "message": "qBittorrent Companion"
+    },
+    "appDesc": {
+        "message": "Hallitse qBittorrent-palvelimia selaimessa: lisää magnet-linkkejä, lajittele torrentit ja saat ilmoituksia latauksen valmistuessa."
+    }
+}

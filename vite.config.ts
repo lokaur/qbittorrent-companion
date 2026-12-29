@@ -18,6 +18,15 @@ export default defineConfig(() => {
             rename: {
               stripBase: 3
             }
+          },
+          {
+            // Chrome only unlocks the per-language store listing fields when the
+            // package ships `_locales`, so both builds carry the same set.
+            src: 'src/locales/*/messages.json',
+            dest: '_locales',
+            rename: {
+              stripBase: 2
+            }
           }
         ]
       })

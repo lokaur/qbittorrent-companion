@@ -398,7 +398,7 @@
 
 1. **Локализация**
    - Новые ключи добавить во все 4 словаря (`en`, `ru`, `es`, `hi`); проверить `npm run lint` (в проекте есть правило на ключи? если нет — просто визуально/по тестам).
-   - В манифесте `name` обработчика можно оставить на английском; локализация manifest name требует `_locales`, что сейчас не настроено.
+   - В манифесте `name` обработчика можно оставить на английском. Локализация манифеста настроена: `src/locales/<locale>/messages.json` (`appName`, `appDesc`), `default_locale: "en"` и `"description": "__MSG_appDesc__"` в обоих манифестах; vite копирует `_locales/` в `dist/chrome` и `dist/firefox`.
 
 2. **Версия и документация**
    - Поднять версию в `package.json` и обоих манифестах (сейчас `1.3.0`) — например, `1.4.0` для всех трёх пунктов или `1.4.0` (сортировка + ссылки) и `1.5.0` (уведомления).
@@ -481,10 +481,36 @@
 - `npx tsc -p tsconfig.app.json --noEmit`, `npm run lint`, `npm run build:chrome`, `npm run build:firefox` — без ошибок.
 - Ручная проверка: magnet-ссылки и drag-and-drop работают в Chrome и Firefox; тестовое уведомление из Settings появляется в обоих браузерах (после фиксации разрешений и fallback-иконки). Headless Chrome для проверки расширений не подходит — тестирование вручную.
 
-### 5.5. Осталось перед релизом
+### 5.5. Локализация интерфейса (версия `1.5.0`)
 
-1. Обновить описания в Chrome Web Store и AMO (сортировка по дате, magnet-обработчик, уведомления и их разрешения).
+Добавлены четыре языка: **română (`ro`)**, **suomi (`fi`)**, **português (`pt`)** и **deutsch (`de`)**. Украинский и белорусский добавлять не стали — в отзыве их не просили, а машинный перевод давал суржик, поэтому языковые метки `language_uk`/`language_be` удалены из всех словарей.
+
+- Словари: `src/i18n/ro.ts`, `fi.ts`, `pt.ts`, `de.ts` — **137 ключей**, порядок ключей идентичен `en.ts`, `{placeholder}`-токены сохранены.
+- База — машинный перевод (Google Translate) + ручная правка терминологии (`upload speed` → `lähetysnopeus`, `download location` → `Speicherort`, `firewalled` → «блокирует соединение», `service worker` не переводится и т. п.).
+- Языки подключены в `src/models/Language.ts` (`Language`, `ResolvedLanguage`), `src/i18n/i18n.ts` (`dictionaries`, `matchLanguage`) и списке `<option>` в `Settings.tsx`.
+- Формы множественного числа: `pluralIndex` остаётся трёхформным только для `ru`; для `ro`, `fi`, `pt`, `de` достаточно двух форм, поэтому новые массивы — двухформные.
+- Метки языков — самоназвания во всех словарях (`Română`, `Suomi`, `Português`, `Deutsch`, `हिन्दी`).
+- `Intl.DateTimeFormat` в `dateHelper.ts` получает локаль из выбранного языка, поэтому дата в колонке `Added` локализуется автоматически.
+- `package.json` и оба манифеста — `1.5.0`.
+- Постоянная проверка паритета словарей: `scripts/check-i18n.mjs` (`npm run check:i18n`) — сравнивает набор и порядок ключей каждого словаря с `en.ts`, совпадение `{placeholder}`-токенов, количество форм множественного числа и наличие всех ключей, которые код запрашивает через `t()`/`translateKey()`. Сейчас: 8 словарей × 137 ключей, ошибок нет.
+- Защита от «устаревшего» языка: `resolveLanguage` и `getLanguage` игнорируют сохранённое значение, которого нет в списке поддерживаемых (например `uk`/`be` из старых версий), и fallback на язык системы — так lookup не падает с `Cannot read properties of undefined`.
+- Проверка: `npx tsc -p tsconfig.app.json --noEmit`, `npm run lint`, `npm run check:i18n`, `npm run build:chrome`, `npm run build:firefox` — без ошибок.
+
+### 5.6. Отдельное окно настроек уведомлений
+
+- Настройки уведомлений убраны из `Settings.tsx` (раньше они были последней секцией, до которой нужно скроллить).
+- Новый компонент `NotificationSettingsView` в `src/components/settings/NotificationSettings.tsx` — окно в том же стиле, что и настройки: шапка (`notifications` / `notifications_subtitle`) + кнопка закрытия, тумблер, интервал, тестовая кнопка, диагностика и статус.
+- В тулбаре popup (`right-button-container`, между темой и шестерёнкой) появилась иконка-колокольчик: `FiBell` при включённых уведомлениях и `FiBellOff` при выключенных. Цвет — такой же, как у остальных иконок тулбара (`--color-text`), состояние читается только по глифу. В tooltip — `notifications_bell_on` / `notifications_bell_off` (добавлены во все 8 словарей, 137 ключей).
+- Состояние берётся из одного экземпляра `useNotificationSettings()` в `Popup.tsx`, который передаётся в окно как `NotificationSettingsController` (тип экспортируется из хука), поэтому колокольчик обновляется сразу после включения/выключения.
+- Колокольчик показывается только в режиме расширения (`isExtension`), в dev-версии уведомлений нет.
+
+### 5.7. Осталось перед релизом
+
+1. Обновить описания в Chrome Web Store и AMO — готовый текст (EN + RU) в `ai/store-listing.md`. Теперь описание берётся из манифеста через `__MSG_appDesc__`, а не хардкодом: `src/locales/<locale>/messages.json` содержит `appName` и `appDesc` для `en, ru, es, hi, ro, fi, pt-BR, de`, `default_locale` — `en`. `npm run check:i18n` проверяет покрытие `_locales` и лимит 132 символа.
+   - Chrome: загрузить ZIP (в нём есть `_locales/`), после этого в дашборде появляется селектор языка и поля Summary/Long description для каждой локали.
+   - Firefox: `_locales` тоже работает для манифеста, но описания в AMO локализовались отдельно (Add-ons → Edit add-on → Localization).
 2. Перед загрузкой в Chrome Web Store заменить `key` в манифесте на публичный ключ из дашборда:
-   `node scripts/chrome-extension-id.mjs --write --key "<key>"`.
+   `node scripts/chrome-extension-id.mjs --write --key "<key>"` (ключ можно передавать и как PEM-файл, и как base64-строку), затем проверить:
+   `node scripts/chrome-extension-id.mjs --expected-id nbiblononadlnpahcbpaebekcencokabol`.
 3. Ответ на отзыв: три пункта сделаны + честное ограничение по системным `.torrent`-файлам.
 4. Опционально (не сделано): индикатор «недавно завершённые» внутри popup на случай, если ОС или браузер глушит системные уведомления; перехват кликов через content script; `file_handlers` для ChromeOS.

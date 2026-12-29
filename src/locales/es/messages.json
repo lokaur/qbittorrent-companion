@@ -1,0 +1,8 @@
+{
+    "appName": {
+        "message": "qBittorrent Companion"
+    },
+    "appDesc": {
+        "message": "Gestiona tus servidores qBittorrent desde el navegador: añade enlaces magnet, ordena los torrents y recibe avisos al terminar."
+    }
+}

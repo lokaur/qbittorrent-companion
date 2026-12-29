@@ -1,13 +1,14 @@
 {
   "name": "qbittorrent-companion",
   "private": true,
-  "version": "1.4.0",
+  "version": "1.5.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build:chrome": "cross-env TARGET_BROWSER=chrome vite build --emptyOutDir",
     "build:firefox": "cross-env TARGET_BROWSER=firefox vite build --emptyOutDir",
     "lint": "eslint .",
+    "check:i18n": "node scripts/check-i18n.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

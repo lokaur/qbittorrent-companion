@@ -1,6 +1,6 @@
 # qBittorrent Companion
 
-A lightweight Chrome extension for managing your **qBittorrent** downloads directly from the browser.
+A lightweight Chrome and Firefox extension for managing your **qBittorrent** downloads directly from the browser.
 
 ## Add torrents directly from the browser
 
@@ -23,9 +23,13 @@ Firefox does not need a pinned key: its `uriTemplate` is relative to the extensi
 
 ## Download completion notifications
 
-Enable **Settings → Notifications** to get a desktop notification whenever a torrent finishes. The extension keeps a snapshot of every server in `chrome.storage.local` (or `browser.storage.local`) and only notifies when a torrent transitions from "in progress" to "complete", so already completed torrents never spam you.
+Open the **bell icon** in the popup toolbar to get a desktop notification whenever a torrent finishes — the bell shows a plain bell when notifications are on and a crossed-out bell when they are off. The extension keeps a snapshot of every server in `chrome.storage.local` (or `browser.storage.local`) and only notifies when a torrent transitions from "in progress" to "complete", so already completed torrents never spam you.
 
-The check runs in the background through browser alarms (every 1, 2, 5 or 10 minutes by default) and works even when the popup is closed. The `alarms` and `notifications` permissions are declared in the manifest, so they are granted when the extension is installed; Chrome still keeps a per-extension notification switch (`chrome://settings/content/notifications`) that can hide the alerts. A **Test notification** button in Settings verifies that the alert actually appears.
+The check runs in the background through browser alarms (every 1, 2, 5 or 10 minutes by default) and works even when the popup is closed. The `alarms` and `notifications` permissions are declared in the manifest, so they are granted when the extension is installed; Chrome still keeps a per-extension notification switch (`chrome://settings/content/notifications`) that can hide the alerts. A **Test notification** button in the notification window verifies that the alert actually appears.
+
+## Interface languages
+
+The popup and the "Add torrent" page are available in **English, Russian, Spanish, Hindi, Romanian, Finnish, Portuguese and German**. Pick one in **Settings → Language**, or leave **System default** and the extension follows the language reported by your browser. Each dictionary keeps the same keys and plural forms as the English one, so dates, counters and notifications are localized too.
 
 ## Features
 
@@ -58,6 +62,12 @@ Build the extension:
 
 ```bash
 npm run build
+```
+
+Verify that every language dictionary still mirrors `en.ts` (same keys, same order, same placeholders, enough plural forms):
+
+```bash
+npm run check:i18n
 ```
 
 ## Requirements

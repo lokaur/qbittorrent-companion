@@ -1,0 +1,175 @@
+export const ro: Record<string, string | string[]> = {
+    loading: 'Se încarcă...',
+    close: 'Închide',
+    cancel: 'Anulează',
+
+    settings: 'Setări',
+    settings_subtitle: 'Gestionați serverele, locațiile de descărcare și limba',
+
+    servers: 'Servere',
+    servers_subtitle: 'Gestionați serverele',
+    add_server: 'Adăugați server',
+    add_server_subtitle: 'Adăugați un server qBittorrent',
+    active: 'Activ',
+    delete_server: 'Ștergeți serverul',
+    no_servers: 'Nu sunt servere adăugate',
+
+    favorite_locations: 'Locații preferate',
+    favorite_locations_subtitle: 'Alegeți rapid o locație de descărcare',
+    add_location: 'Adăugați locație',
+    add_location_subtitle: 'Adăugați o locație de descărcare preferată',
+    no_locations: 'Nu există încă locații preferate',
+    delete_location: 'Ștergeți locația',
+
+    language: 'Limba',
+    language_subtitle: 'Alegeți limba interfeței extensiei',
+    language_system: 'Limba implicită',
+    language_en: 'English',
+    language_ru: 'Русский',
+    language_es: 'Español',
+    language_hi: 'हिन्दी',
+    language_ro: 'Română',
+    language_fi: 'Suomi',
+    language_pt: 'Português',
+    language_de: 'Deutsch',
+
+    notifications: 'Notificări',
+    notifications_subtitle: 'Fiți alertat când o descărcare se termină',
+    notifications_bell_on: 'Notificările sunt activate',
+    notifications_bell_off: 'Notificările sunt dezactivate',
+    notifications_enabled: 'Alertați când o descărcare se termină',
+    notifications_interval: 'Verificare la fiecare',
+    interval_minutes: [
+        '{count} minut',
+        '{count} minute'
+    ],
+    notifications_test: 'Notificare de test',
+    notifications_permission_denied: 'Notificările sunt blocate pentru această extensie. Permiteți-le în setările de notificare ale browserului și încercați din nou',
+    notifications_hint: 'Serverele sunt interogate la fiecare {interval}. Setările de notificare ale sistemului pot ascunde în continuare aceste alerte.',
+    notifications_test_sent: 'Notificare trimisă. Dacă nu a apărut, verificați setările de notificare ale browserului și ale sistemului de operare',
+    notifications_test_pending: 'Browserul a acceptat notificarea ({count} în așteptare). Dacă nu a apărut nimic, verificați setările de notificare ale browserului și ale sistemului de operare',
+    notifications_test_failed: 'Notificarea de test nu a fost trimisă. Deschideți consola service worker a extensiei pentru eroarea exactă',
+    notifications_test_error: 'Notificarea de test nu a fost trimisă: {error}',
+    notifications_diagnostics: 'API de notificări: {api}. Permisiune: {level}',
+    notifications_alarm: 'Verificare în fundal: {state}',
+    notifications_alarm_active: 'activă, la fiecare {interval}',
+    notifications_alarm_inactive: 'nu este programată',
+    notifications_last_check: 'Ultima verificare a finalizării: {time}',
+    notifications_check_summary: '{servers} server(e) verificate, {completions} descărcări finalizate, {sent} notificări trimise',
+    notifications_send_error: 'Notificarea de finalizare nu a putut fi trimisă: {error}',
+    notification_finished_title: 'Descărcare finalizată',
+    notification_finished_multiple_title: [
+        '{count} descărcare finalizată',
+        '{count} descărcări finalizate'
+    ],
+    notification_test_title: 'qBittorrent Companion',
+    notification_test_message: 'Notificările funcționează. Veți fi alertat când un torrent se termină.',
+
+    name: 'Nume',
+    server_name_placeholder: 'Numele serverului',
+    url: 'URL',
+    username: 'Nume de utilizator',
+    password: 'Parolă',
+    show_password: 'Arată parola',
+    connecting: 'Se conectează...',
+    access_denied: 'Acces interzis pentru serverul {url}',
+    failed_to_connect: 'Conexiune eșuată',
+
+    path: 'Cale',
+    location_name_placeholder: 'Filme',
+    location_path_placeholder: '/Public/filme',
+    adding: 'Se adaugă...',
+
+    add_torrent: 'Adăugați torrent',
+    add_torrent_subtitle: 'Adăugați un fișier torrent sau un link magnet',
+    server: 'Server',
+    magnet_link: 'Link magnet',
+    torrent_file: 'Fișier torrent',
+    magnet_placeholder: 'Inserați aici un link magnet sau o adresă .torrent...',
+    choose_torrent_file: 'Alegeți fișierul torrent',
+    download_location: 'Locație de descărcare',
+    default_location: 'Locația implicită qBittorrent',
+    custom_path: 'Cale personalizată...',
+    custom_path_label: 'Cale personalizată',
+    custom_path_placeholder: '/Public/Downloads',
+    save_as_favorite: 'Salvați ca locație de descărcare preferată',
+    location_name: 'Numele locației',
+    adding_torrent: 'Se adaugă torrentul...',
+
+    server_not_selected: 'Nu este selectat un server',
+    enter_torrent_link: 'Introduceți un link magnet sau o adresă .torrent',
+    unsupported_torrent_drop: 'Trageți un link magnet, o adresă .torrent sau un fișier .torrent',
+    select_torrent_file: 'Selectați un fișier torrent',
+    enter_download_path: 'Introduceți calea de descărcare',
+    enter_location_name: 'Introduceți numele locației',
+    failed_to_add_torrent: 'Adăugarea torrentului a eșuat',
+
+    error_with_message: 'Eroare: {message}',
+    no_torrents: 'Niciun torrent găsit',
+    search_placeholder: 'Caută torrente...',
+    clear_input: 'Șterge textul',
+
+    delete: 'Șterge',
+    deleting: 'Se șterge...',
+    delete_torrents_title: [
+        'Ștergeți torrentul?',
+        'Ștergeți {count} torrente?'
+    ],
+    delete_torrents_description: [
+        'Torrentul selectat va fi eliminat din qBittorrent',
+        'Torrentele selectate vor fi eliminate din qBittorrent'
+    ],
+    delete_files: 'Ștergeți fișierele torrent și datele',
+    failed_to_delete: 'Ștergerea torrentului a eșuat',
+
+    filter_all: 'Toate',
+    filter_downloading: 'În descărcare',
+    filter_seeding: 'Seedare',
+    filter_stopped: 'Oprite',
+    filter_active: 'Active',
+    filter_checking: 'Verificare',
+    filter_errored: 'Cu erori',
+
+    selected_count: [
+        '{count} selectat',
+        '{count} selectate'
+    ],
+    clear_selected: 'Deselectează',
+
+    toggle_speed: 'Comută modul alternativ de viteză',
+
+    column_name: 'Nume',
+    column_added: 'Adăugat',
+    column_size: 'Dimensiune',
+    column_progress: 'Progres',
+    column_download: 'Descărcare',
+    column_upload: 'Seedare',
+    resize_column: 'Trageți pentru a redimensiona coloana',
+    sort_by_column: 'Ordonează după {column}',
+
+    status_upload_speed: 'Viteza de upload',
+    status_download_speed: 'Viteza de descărcare',
+    status_connection_connected: 'Conectat',
+    status_connection_firewalled: 'Blocat de firewall',
+    status_connection_disconnected: 'Deconectat',
+    free_space: 'Spațiu liber: {size}',
+    status_free_space_unknown: 'Spațiu liber: necunoscut',
+    status_free_space_hint: 'Spațiu liber pe calea implicită de descărcare',
+
+    start: 'Pornire',
+    stop: 'Oprire',
+
+    theme_label: 'Tema: {theme}',
+    theme_system: 'Sistem',
+    theme_light: 'Luminoasă',
+    theme_dark: 'Întunecată',
+
+    csrf_warning: 'Dezactivați protecția CSRF în WebUI-ul qBittorrent:',
+    csrf_warning_path: 'Setări → Interfață web → Securitate',
+    csrf_warning_option: 'Dezactivați «Enable Cross-Site Request Forgery (CSRF)»',
+
+    add_to_qbittorrent: 'Adaugă în qBittorrent',
+
+    no_server_selected: 'Niciun server selectat',
+    no_active_server: 'Niciun server activ selectat'
+}
